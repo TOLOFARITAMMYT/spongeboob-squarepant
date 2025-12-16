@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpongeBob SquarePants Cartoon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="spongebob.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SpongeBob SquarePants</h1>
+            <div class="tagline">Interactive Cartoon Character</div>
+        </header>
+        
+        <div class="main-content">
+            <div class="spongebob-container">
+                <h2 class="spongebob-title">SpongeBob SquarePants</h2>
+                
+                <div class="spongebob">
+                    <!-- SpongeBob's body -->
+                    <div class="body">
+                        <div class="hole hole-1"></div>
+                        <div class="hole hole-2"></div>
+                        <div class="hole hole-3"></div>
+                        <div class="hole hole-4"></div>
+                        <div class="hole hole-5"></div>
+                        <div class="hole hole-6"></div>
+                    </div>
+                    
+                    <!-- SpongeBob's eyes -->
+                    <div class="eyes">
+                        <div class="eye eye-left">
+                            <div class="pupil" id="left-pupil"></div>
+                        </div>
+                        <div class="eye eye-right">
+                            <div class="pupil" id="right-pupil"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- SpongeBob's nose -->
+                    <div class="nose" id="nose"></div>
+                    
+                    <!-- SpongeBob's mouth -->
+                    <div class="mouth" id="mouth">
+                        <div class="tongue"></div>
+                        <div class="tooth tooth-left"></div>
+                        <div class="tooth tooth-right"></div>
+                    </div>
+                    
+                    <!-- SpongeBob's tie -->
+                    <div class="tie"></div>
+                    
+                    <!-- SpongeBob's pants -->
+                    <div class="pants"></div>
+                    <div class="belt"></div>
+                    
+                    <!-- SpongeBob's arms -->
+                    <div class="arm arm-left" id="left-arm"></div>
+                    <div class="arm arm-right" id="right-arm"></div>
+                    
+                    <!-- SpongeBob's legs -->
+                    <div class="leg leg-left">
+                        <div class="shoe"></div>
+                    </div>
+                    <div class="leg leg-right">
+                        <div class="shoe"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <h2 class="controls-title">Control Panel</h2>
+                
+                <div class="control-group">
+                    <h3 class="control-title"><i class="fas fa-smile"></i> Expressions</h3>
+                    <div class="buttons">
+                        <button class="btn" id="happy-btn">Happy</button>
+                        <button class="btn" id="sad-btn">Sad</button>
+                        <button class="btn" id="surprised-btn">Surprised</button>
+                        <button class="btn" id="silly-btn">Silly</button>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <h3 class="control-title"><i class="fas fa-cogs"></i> Actions</h3>
+                    <div class="buttons">
+                        <button class="btn" id="blink-btn">Blink Eyes</button>
+                        <button class="btn" id="jump-btn">Make Him Jump</button>
+                        <button class="btn btn-blue" id="spin-btn">Spin Around</button>
+                        <button class="btn btn-blue" id="wave-btn">Wave Arms</button>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <h3 class="control-title"><i class="fas fa-eye"></i> Eye Control</h3>
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <span>Eye Direction:</span>
+                            <span id="eye-position-text">Center</span>
+                        </div>
+                        <input type="range" min="0" max="100" value="50" class="slider" id="eye-slider">
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <h3 class="control-title"><i class="fas fa-comment"></i> Current Expression</h3>
+                    <div class="expression-display">
+                        <div class="expression-text" id="expression-text">Ready for fun in Bikini Bottom!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Click buttons to interact with SpongeBob! He can blink, jump, spin, wave, and show different expressions.</p>
+            <p class="fun-fact">Fun Fact: SpongeBob SquarePants was created by marine biologist and animator Stephen Hillenburg</p>
+        </footer>
+    </div>
+
+    <script src="spongebob.js"> </script>
+</body>
+</html>

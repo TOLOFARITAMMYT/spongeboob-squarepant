@@ -1,0 +1,529 @@
+ * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(to bottom, #87CEEB, #E0F7FF);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #FFD700;
+            border-radius: 15px;
+            border: 5px solid #FF6B00;
+            box-shadow: 0 8px 0 #CC5500;
+        }
+        
+        h1 {
+            color: #FF6B00;
+            font-size: 2.8rem;
+            text-shadow: 3px 3px 0 #FFD700, 5px 5px 0 rgba(0, 0, 0, 0.1);
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            color: #006994;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .spongebob-container {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            background-color: #FFF;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            border: 5px solid #FFD700;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .spongebob-title {
+            color: #FF6B00;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+        
+        /* SpongeBob Character */
+        .spongebob {
+            width: 300px;
+            height: 500px;
+            position: relative;
+            margin: 0 auto;
+        }
+        
+        /* SpongeBob's body */
+        .body {
+            position: absolute;
+            width: 220px;
+            height: 350px;
+            background-color: #FFE135;
+            top: 50px;
+            left: 40px;
+            border-radius: 15px;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        /* SpongeBob's holes */
+        .hole {
+            position: absolute;
+            background-color: rgba(0, 0, 0, 0.08);
+            border-radius: 50%;
+        }
+        
+        .hole-1 { width: 25px; height: 25px; top: 40px; left: 30px; }
+        .hole-2 { width: 20px; height: 20px; top: 80px; left: 160px; }
+        .hole-3 { width: 30px; height: 30px; top: 150px; left: 50px; }
+        .hole-4 { width: 15px; height: 15px; top: 200px; left: 180px; }
+        .hole-5 { width: 25px; height: 25px; top: 280px; left: 100px; }
+        .hole-6 { width: 20px; height: 20px; top: 120px; left: 120px; }
+        
+        /* SpongeBob's eyes */
+        .eyes {
+            position: absolute;
+            width: 200px;
+            height: 100px;
+            top: 60px;
+            left: 50px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 2;
+        }
+        
+        .eye {
+            width: 80px;
+            height: 100px;
+            background-color: white;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid #333;
+        }
+        
+        .eye-left {
+            transform: rotate(5deg);
+        }
+        
+        .eye-right {
+            transform: rotate(-5deg);
+        }
+        
+        .pupil {
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            background-color: #006994;
+            border-radius: 50%;
+            top: 30px;
+            left: 22px;
+            transition: all 0.2s;
+        }
+        
+        .pupil::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: white;
+            border-radius: 50%;
+            top: 8px;
+            left: 8px;
+        }
+        
+        /* SpongeBob's mouth */
+        .mouth {
+            position: absolute;
+            width: 160px;
+            height: 70px;
+            background-color: #FF6B6B;
+            top: 200px;
+            left: 70px;
+            border-radius: 0 0 80px 80px;
+            border: 3px solid #333;
+            overflow: hidden;
+            z-index: 1;
+            transition: all 0.3s;
+        }
+        
+        .tongue {
+            position: absolute;
+            width: 100px;
+            height: 40px;
+            background-color: #FF4C4C;
+            bottom: 0;
+            left: 30px;
+            border-radius: 50% 50% 0 0;
+        }
+        
+        .tooth {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background-color: white;
+            border: 2px solid #333;
+            border-top: none;
+        }
+        
+        .tooth-left {
+            top: 0;
+            left: 40px;
+            border-radius: 0 0 5px 5px;
+        }
+        
+        .tooth-right {
+            top: 0;
+            right: 40px;
+            border-radius: 0 0 5px 5px;
+        }
+        
+        /* SpongeBob's nose */
+        .nose {
+            position: absolute;
+            width: 25px;
+            height: 40px;
+            background-color: #FFE135;
+            top: 160px;
+            left: 137px;
+            border-radius: 50%;
+            border: 3px solid #333;
+            z-index: 3;
+        }
+        
+        /* SpongeBob's pants */
+        .pants {
+            position: absolute;
+            width: 220px;
+            height: 80px;
+            background-color: #8B4513;
+            top: 320px;
+            left: 40px;
+            border: 3px solid #333;
+            border-top: none;
+            z-index: 1;
+        }
+        
+        .belt {
+            position: absolute;
+            width: 220px;
+            height: 15px;
+            background-color: #333;
+            top: 320px;
+            left: 40px;
+            z-index: 2;
+        }
+        
+        /* SpongeBob's tie */
+        .tie {
+            position: absolute;
+            width: 30px;
+            height: 80px;
+            background-color: #FF0000;
+            top: 240px;
+            left: 135px;
+            z-index: 2;
+            border-radius: 0 0 10px 10px;
+            border: 2px solid #333;
+        }
+        
+        .tie::before {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 30px;
+            background-color: #FF0000;
+            top: -10px;
+            left: -10px;
+            border-radius: 50%;
+            border: 2px solid #333;
+        }
+        
+        /* SpongeBob's limbs */
+        .arm {
+            position: absolute;
+            width: 40px;
+            height: 120px;
+            background-color: #FFE135;
+            border: 3px solid #333;
+            z-index: 0;
+        }
+        
+        .arm-left {
+            top: 220px;
+            left: 10px;
+            transform: rotate(30deg);
+            border-radius: 20px;
+        }
+        
+        .arm-right {
+            top: 220px;
+            right: 10px;
+            transform: rotate(-30deg);
+            border-radius: 20px;
+        }
+        
+        .leg {
+            position: absolute;
+            width: 40px;
+            height: 100px;
+            background-color: #8B4513;
+            border: 3px solid #333;
+            z-index: 0;
+        }
+        
+        .leg-left {
+            top: 400px;
+            left: 80px;
+            border-radius: 0 0 10px 10px;
+        }
+        
+        .leg-right {
+            top: 400px;
+            right: 80px;
+            border-radius: 0 0 10px 10px;
+        }
+        
+        .shoe {
+            position: absolute;
+            width: 50px;
+            height: 25px;
+            background-color: #333;
+            bottom: -25px;
+            left: -5px;
+            border-radius: 0 0 10px 10px;
+        }
+        
+        /* Controls panel */
+        .controls {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            background-color: #FFF;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            border: 5px solid #006994;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .controls-title {
+            color: #006994;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+        
+        .control-group {
+            margin-bottom: 25px;
+        }
+        
+        .control-title {
+            font-size: 1.3rem;
+            color: #FF6B00;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .control-title i {
+            color: #FFD700;
+        }
+        
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            background-color: #FFD700;
+            border: none;
+            border-radius: 50px;
+            font-family: inherit;
+            font-weight: bold;
+            font-size: 1rem;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid #FF6B00;
+            box-shadow: 0 5px 0 #CC5500;
+            flex: 1;
+            min-width: 140px;
+        }
+        
+        .btn:hover {
+            background-color: #FFED4E;
+            transform: translateY(-3px);
+        }
+        
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #CC5500;
+        }
+        
+        .btn-blue {
+            background-color: #006994;
+            border-color: #004D6B;
+            box-shadow: 0 5px 0 #003A52;
+            color: white;
+        }
+        
+        .btn-blue:hover {
+            background-color: #0080B3;
+        }
+        
+        .slider-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .slider {
+            width: 100%;
+            height: 25px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: #FFD700;
+            border-radius: 50px;
+            border: 3px solid #FF6B00;
+            outline: none;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #FF6B00;
+            cursor: pointer;
+            border: 3px solid #333;
+        }
+        
+        .expression-display {
+            background-color: #F0F8FF;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 15px;
+            border: 3px dashed #006994;
+            text-align: center;
+            font-size: 1.1rem;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .expression-text {
+            color: #006994;
+            font-weight: bold;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            color: #006994;
+            font-size: 1.1rem;
+            width: 100%;
+            max-width: 1000px;
+            background-color: #FFD700;
+            border-radius: 15px;
+            border: 3px solid #FF6B00;
+        }
+        
+        .fun-fact {
+            margin-top: 10px;
+            font-style: italic;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .spongebob-container, .controls {
+                width: 100%;
+                max-width: 500px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        /* Animation classes */
+        .blink {
+            animation: blink 0.3s;
+        }
+        
+        @keyframes blink {
+            0%, 100% { height: 100px; }
+            50% { height: 20px; }
+        }
+        
+        .jump {
+            animation: jump 0.5s;
+        }
+        
+        @keyframes jump {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+        
+        .spin {
+            animation: spin 1s linear;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .shake {
+            animation: shake 0.5s;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
